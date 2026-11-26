@@ -570,6 +570,21 @@
             street: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?q=80&w=600&auto=format&fit=crop'
         };
 
+        // بدّل هذه المسارات بالصور اللي حفظتي فمجلد المشروع عندك
+        const DRINK_IMAGES = {
+            mahalabia: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?q=80&w=600&auto=format&fit=crop',
+            orange: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?q=80&w=600&auto=format&fit=crop',
+            avocat: 'https://images.unsplash.com/photo-1556881286-fc6915169721?q=80&w=600&auto=format&fit=crop',
+            panache: 'https://images.unsplash.com/photo-1546173159-315724a31696?q=80&w=600&auto=format&fit=crop',
+            ananas: 'ananas.jpg',
+            mangue: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?q=80&w=600&auto=format&fit=crop',
+            avocatSec: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?q=80&w=600&auto=format&fit=crop',
+            mangueAnanas: 'mangue-ananas.jpg',
+            eau: 'eau-sidi-ali.jpg',
+            soda: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=600&auto=format&fit=crop',
+            oulmes: 'oulmes.jpg'
+        };
+
         function appData() {
             return {
                 darkMode: false,
@@ -632,19 +647,19 @@
                     { id: 32, category: 'sandwich', categoryName: 'ساندويتشات', name: 'Street', description: 'Poulet, viande hachée, saucisses, laitue, tomate, cacher, dinde fumée, mayonnaise, fromage rouge, Maasdam', price: 30, image: SANDWICH_IMAGES.street },
 
                     // --- JUS ---
-                    { id: 33, category: 'juice', categoryName: 'عصائر', name: 'Mahalabia', description: 'مهلبية تقليدية منعشة', price: 12, image: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?q=80&w=600&auto=format&fit=crop' },
-                    { id: 34, category: 'juice', categoryName: 'عصائر', name: 'Orange', description: 'عصير برتقال طبيعي 100%', price: 15, image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?q=80&w=600&auto=format&fit=crop' },
-                    { id: 35, category: 'juice', categoryName: 'عصائر', name: 'Avocat', description: 'عصير أفوكادو غني وطازج', price: 15, image: 'https://images.unsplash.com/photo-1556881286-fc6915169721?q=80&w=600&auto=format&fit=crop' },
-                    { id: 36, category: 'juice', categoryName: 'عصائر', name: 'Panaché', description: 'مزيج عصائر الفواكه المتنوعة', price: 18, image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=600&auto=format&fit=crop' },
-                    { id: 37, category: 'juice', categoryName: 'عصائر', name: 'Ananas', description: 'عصير أناناس منعش', price: 20, image: 'https://images.unsplash.com/photo-1589733955941-5eeaf352f6dd?q=80&w=600&auto=format&fit=crop' },
-                    { id: 38, category: 'juice', categoryName: 'عصائر', name: 'Mangue', description: 'عصير مانجو طبيعي', price: 20, image: 'https://images.unsplash.com/photo-1546173159-315724a31696?q=80&w=600&auto=format&fit=crop' },
-                    { id: 39, category: 'juice', categoryName: 'عصائر', name: 'Avocat Sec', description: 'أفوكادو بالمكسرات والفواكه الجافة', price: 20, image: 'https://images.unsplash.com/photo-1556881286-fc6915169721?q=80&w=600&auto=format&fit=crop' },
-                    { id: 40, category: 'juice', categoryName: 'عصائر', name: 'Mangue + Ananas', description: 'مزيج المانجو والأناناس', price: 25, image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=600&auto=format&fit=crop' },
+                    { id: 33, category: 'juice', categoryName: 'عصائر', name: 'Mahalabia', description: 'مهلبية تقليدية منعشة', price: 12, image: DRINK_IMAGES.mahalabia },
+                    { id: 34, category: 'juice', categoryName: 'عصائر', name: 'Orange', description: 'عصير برتقال طبيعي 100%', price: 15, image: DRINK_IMAGES.orange },
+                    { id: 35, category: 'juice', categoryName: 'عصائر', name: 'Avocat', description: 'عصير أفوكادو غني وطازج', price: 15, image: DRINK_IMAGES.avocat },
+                    { id: 36, category: 'juice', categoryName: 'عصائر', name: 'Panaché', description: 'مزيج عصائر الفواكه المتنوعة', price: 18, image: DRINK_IMAGES.panache },
+                    { id: 37, category: 'juice', categoryName: 'عصائر', name: 'Ananas', description: 'عصير أناناس منعش', price: 20, image: DRINK_IMAGES.ananas },
+                    { id: 38, category: 'juice', categoryName: 'عصائر', name: 'Mangue', description: 'عصير مانجو طبيعي', price: 20, image: DRINK_IMAGES.mangue },
+                    { id: 39, category: 'juice', categoryName: 'عصائر', name: 'Avocat Sec', description: 'أفوكادو بالمكسرات والفواكه الجافة', price: 20, image: DRINK_IMAGES.avocatSec },
+                    { id: 40, category: 'juice', categoryName: 'عصائر', name: 'Mangue + Ananas', description: 'مزيج المانجو والأناناس', price: 25, image: DRINK_IMAGES.mangueAnanas },
 
                     // --- BOISSONS ---
-                    { id: 41, category: 'drink', categoryName: 'مشروبات', name: 'Eau (ماء)', description: 'مياه معدنية طبيعية', price: 4, image: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?q=80&w=600&auto=format&fit=crop' },
-                    { id: 42, category: 'drink', categoryName: 'مشروبات', name: 'Soda (مونادا)', description: 'مشروب غازي بارد', price: 6, image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=600&auto=format&fit=crop' },
-                    { id: 43, category: 'drink', categoryName: 'مشروبات', name: 'Oulmès Tropical', description: 'مياه غازية بنكهة استوائية', price: 10, image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=600&auto=format&fit=crop' }
+                    { id: 41, category: 'drink', categoryName: 'مشروبات', name: 'Eau (ماء)', description: 'مياه معدنية طبيعية', price: 4, image: DRINK_IMAGES.eau },
+                    { id: 42, category: 'drink', categoryName: 'مشروبات', name: 'Soda (مونادا)', description: 'مشروب غازي بارد', price: 6, image: DRINK_IMAGES.soda },
+                    { id: 43, category: 'drink', categoryName: 'مشروبات', name: 'Oulmès Tropical', description: 'مياه غازية بنكهة استوائية', price: 10, image: DRINK_IMAGES.oulmes }
                 ],
 
                 get pizzaProducts() {
