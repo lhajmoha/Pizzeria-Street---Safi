@@ -152,7 +152,7 @@
             <template x-for="product in filteredProducts" :key="product.id">
                 <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
                     <div class="relative h-48 overflow-hidden bg-gray-100 dark:bg-gray-700">
-                        <img :src="product.image" :alt="product.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop';">
+                        <img :src="product.image" :alt="product.name" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop';">
                         <span class="absolute top-3 right-3 bg-brand-600/90 text-white backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold shadow-md" x-text="product.categoryName"></span>
                     </div>
                     
@@ -183,7 +183,7 @@
             <template x-if="selectedProduct">
                 <div>
                     <div class="relative h-48 bg-gray-100 dark:bg-gray-700">
-                        <img :src="selectedProduct.image" :alt="selectedProduct.name" class="w-full h-full object-cover">
+                        <img :src="selectedProduct.image" :alt="selectedProduct.name" class="w-full h-full object-cover object-center">
                         <button @click="showCustomizeModal = false" class="absolute top-4 left-4 bg-black/50 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-colors">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
@@ -433,26 +433,25 @@
             ];
         }
 
+        // صور مطابقة لمكونات كل بيتزا حسب الوصف المكتوب تحتها
         const PIZZA_IMAGES = {
-            cheese4: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=600&auto=format&fit=crop',
-            dindeFumee: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop',
-            hotDogSalami: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=600&auto=format&fit=crop',
-            pepperoni: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600&auto=format&fit=crop',
-            thon: 'https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?q=80&w=600&auto=format&fit=crop',
-            champignon: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=600&auto=format&fit=crop',
-            viandeHachee: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?q=80&w=600&auto=format&fit=crop',
-            vegan: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=600&auto=format&fit=crop',
-            poulet: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=600&auto=format&fit=crop',
-            royal: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?q=80&w=600&auto=format&fit=crop',
-            street: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop',
-            moitie: 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?q=80&w=600&auto=format&fit=crop',
-            supreme: 'https://images.unsplash.com/photo-1588315029754-2dd089d39a1a?q=80&w=600&auto=format&fit=crop',
-            seasons4: 'https://images.unsplash.com/photo-1555072956-7758afb20e8f?q=80&w=600&auto=format&fit=crop',
-            seasons6: 'https://images.unsplash.com/photo-1544982503-9f984c14501a?q=80&w=600&auto=format&fit=crop',
-            fruitsDeMer: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop',
-            blancheCheese: 'https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?q=80&w=600&auto=format&fit=crop',
-            blanchePoulet: 'https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=600&auto=format&fit=crop',
-            vinisia: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop'
+            cheese4: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=600&auto=format&fit=crop',          // أجبان متعددة (4 Fromages)
+            dindeFumee: 'https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=600&auto=format&fit=crop',       // لحوم مدخنة وشرائح
+            hotDogSalami: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?q=80&w=600&auto=format&fit=crop',     // نقانق / سلامي وفلفل
+            pepperoni: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=600&auto=format&fit=crop',        // بيبروني
+            thon: 'https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?q=80&w=600&auto=format&fit=crop',             // تونة وفطر وفلفل
+            champignon: 'IMG_1957.webp',                                                                                    // فطر (Champignon)[span_1](start_span)[span_1](end_span)
+            viandeHachee: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?q=80&w=600&auto=format&fit=crop',     // لحم مفروم وبصل وفلفل
+            vegan: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?q=80&w=600&auto=format&fit=crop',            // خضار موسمية (باذنجان، كوسة)
+            poulet: 'https://images.unsplash.com/photo-1555072956-7758afb20e8f?q=80&w=600&auto=format&fit=crop',           // دجاج وبصل وفلفل
+            fruitsDeMer: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop',      // فواكه البحر / قمرون
+            royalSupreme: 'https://images.unsplash.com/photo-1588315029754-2dd089d39a1a?q=80&w=600&auto=format&fit=crop',     // تشكيلة غنية باللحوم والفطر والفلفل
+            multiSeasons: 'https://images.unsplash.com/photo-1544982503-9f984c14501a?q=80&w=600&auto=format&fit=crop',     // فصول متعددة (لحوم + بحر + أجبان)
+            streetSpecial: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop',    // أجبان + ديك رومي مدخن + فواكه البحر
+            moitieMoitie: 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?q=80&w=600&auto=format&fit=crop',     // نصف بنصف
+            blancheCheese: 'https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?q=80&w=600&auto=format&fit=crop',    // صوص بيضاء وأجبان
+            blanchePoulet: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=600&auto=format&fit=crop',    // صوص بيضاء ودجاج
+            vinisia: 'https://images.unsplash.com/photo-1600628422019-4fbbbdcf3a00?q=80&w=600&auto=format&fit=crop'           // أجبان + فطر + بيبروني
         };
 
         const SANDWICH_IMAGES = {
@@ -484,7 +483,7 @@
                 deliveryFee: 10,
 
                 products: [
-                    // --- PIZZA SAUCE TOMATE (مع الأحجام Petit, Moyen, Grand) ---
+                    // --- PIZZA SAUCE TOMATE ---
                     { id: 1, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: '4 Fromages', description: 'Cheddar, fromage rouge, fromage bleu, Maasdam, fromage Edam', price: 30, sizes: createPizzaSizes(30), image: PIZZA_IMAGES.cheese4 },
                     { id: 2, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Dinde Fumée', description: 'Pomodoro, mozzarella, origan, dinde fumée, fromage Edam', price: 30, sizes: createPizzaSizes(30), image: PIZZA_IMAGES.dindeFumee },
                     { id: 3, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Hot Dog + Salami', description: 'Pomodoro, mozzarella, origan, poivre, hot dog, salami, fromage Edam', price: 30, sizes: createPizzaSizes(30), image: PIZZA_IMAGES.hotDogSalami },
@@ -494,28 +493,28 @@
                     { id: 7, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Viande Hachée', description: 'Pomodoro, mozzarella, origan, poivre, oignon, viande hachée, fromage Edam', price: 30, sizes: createPizzaSizes(30), image: PIZZA_IMAGES.viandeHachee },
                     { id: 8, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Vegan', description: 'Pomodoro, mozzarella, origan, aubergine, légumes de saison, courgettes, fromage Edam', price: 30, sizes: createPizzaSizes(30), image: PIZZA_IMAGES.vegan },
                     { id: 9, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Poulet', description: 'Pomodoro, mozzarella, origan, poivre, oignon, poulet, fromage Edam', price: 30, sizes: createPizzaSizes(30), image: PIZZA_IMAGES.poulet },
-                    { id: 10, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Royal', description: 'Mozzarella, pepperoni, hot dog, dinde fumée, crevettes, boulettes viande hachée, oignon, poivre, fromage Edam', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.royal },
-                    { id: 11, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Street', description: 'Pomodoro, mozzarella, 4 fromages, dinde fumée, fruits de mer, fromage Edam', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.street },
-                    { id: 12, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Moitié-Moitié', description: 'Votre choix', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.moitie },
-                    { id: 13, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Supreme', description: 'Pomodoro, mozzarella, poivre, oignon, boulettes, champignon, origan, fromage Edam', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.supreme },
-                    { id: 14, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: '4 Seasons', description: 'Pomodoro, mozzarella, poivre, oignon, boulettes viande hachée, fruits de mer, dinde fumée', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.seasons4 },
-                    { id: 15, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: '6 Seasons', description: 'Pomodoro, mozzarella, poulet, viande hachée, fruits de mer, dinde fumée, hot dog, salami, fromage Edam', price: 40, sizes: createPizzaSizes(40), image: PIZZA_IMAGES.seasons6 },
+                    { id: 10, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Royal', description: 'Mozzarella, pepperoni, hot dog, dinde fumée, crevettes, boulettes viande hachée, oignon, poivre, fromage Edam', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.royalSupreme },
+                    { id: 11, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Street', description: 'Pomodoro, mozzarella, 4 fromages, dinde fumée, fruits de mer, fromage Edam', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.streetSpecial },
+                    { id: 12, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Moitié-Moitié', description: 'Votre choix', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.moitieMoitie },
+                    { id: 13, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Supreme', description: 'Pomodoro, mozzarella, poivre, oignon, boulettes, champignon, origan, fromage Edam', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.royalSupreme },
+                    { id: 14, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: '4 Seasons', description: 'Pomodoro, mozzarella, poivre, oignon, boulettes viande hachée, fruits de mer, dinde fumée', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.multiSeasons },
+                    { id: 15, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: '6 Seasons', description: 'Pomodoro, mozzarella, poulet, viande hachée, fruits de mer, dinde fumée, hot dog, salami, fromage Edam', price: 40, sizes: createPizzaSizes(40), image: PIZZA_IMAGES.multiSeasons },
                     { id: 16, category: 'pizza-tomate', categoryName: 'بيتزا صوص طماطم', name: 'Fruits de Mer', description: 'Pomodoro, mozzarella, champignon, crevettes, fromage Edam', price: 40, sizes: createPizzaSizes(40), image: PIZZA_IMAGES.fruitsDeMer },
 
-                    // --- PIZZA SAUCE BLANCHE (مع الأحجام Petit, Moyen, Grand) ---
+                    // --- PIZZA SAUCE BLANCHE ---
                     { id: 17, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: '4 Fromages (Blanche)', description: 'Mozzarella, cheddar, fromage rouge, fromage bleu, Maasdam, fromage Edam', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.blancheCheese },
                     { id: 18, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Poulet (Blanche)', description: 'Mozzarella, origan, poivre, poulet, fromage Edam', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.blanchePoulet },
                     { id: 19, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Champignon (Blanche)', description: 'Mozzarella, origan, champignons, Maasdam, fromage Edam', price: 35, sizes: createPizzaSizes(35), image: PIZZA_IMAGES.champignon },
-                    { id: 20, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Street (Blanche)', description: 'Mozzarella, 4 fromages, dinde fumée, fruits de mer, fromage Edam', price: 40, sizes: createPizzaSizes(40), image: PIZZA_IMAGES.street },
+                    { id: 20, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Street (Blanche)', description: 'Mozzarella, 4 fromages, dinde fumée, fruits de mer, fromage Edam', price: 40, sizes: createPizzaSizes(40), image: PIZZA_IMAGES.streetSpecial },
                     { id: 21, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Vinisia', description: '4 fromages, champignons, pepperoni, fromage Edam', price: 40, sizes: createPizzaSizes(40), image: PIZZA_IMAGES.vinisia },
-                    { id: 22, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Supreme (Blanche)', description: 'Mozzarella, poivre, oignon, poulet, champignons, Maasdam', price: 40, sizes: createPizzaSizes(40), image: PIZZA_IMAGES.supreme },
+                    { id: 22, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Supreme (Blanche)', description: 'Mozzarella, poivre, oignon, poulet, champignons, Maasdam', price: 40, sizes: createPizzaSizes(40), image: PIZZA_IMAGES.blanchePoulet },
                     { id: 23, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Fruits de Mer (Blanche)', description: 'Mozzarella, champignons, crevettes, fromage Edam', price: 45, sizes: createPizzaSizes(45), image: PIZZA_IMAGES.fruitsDeMer },
                     { id: 24, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Vinisia + Viande Hachée', description: 'Mozzarella, poivre, oignon, viande hachée, champignons, Maasdam', price: 50, sizes: createPizzaSizes(50), image: PIZZA_IMAGES.viandeHachee },
-                    { id: 25, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: '6 Seasons (Blanche)', description: 'Mozzarella, poulet, viande hachée, fruits de mer, dinde fumée, hot dog, salami, fromage Edam', price: 50, sizes: createPizzaSizes(50), image: PIZZA_IMAGES.seasons6 },
+                    { id: 25, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: '6 Seasons (Blanche)', description: 'Mozzarella, poulet, viande hachée, fruits de mer, dinde fumée, hot dog, salami, fromage Edam', price: 50, sizes: createPizzaSizes(50), image: PIZZA_IMAGES.multiSeasons },
                     { id: 26, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Pepperoni + 4 Fromages', description: '4 fromages, pepperoni, Maasdam, fromage Edam', price: 50, sizes: createPizzaSizes(50), image: PIZZA_IMAGES.pepperoni },
-                    { id: 27, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Vinisia + Fruits de Mer', description: '4 fromages, champignons, pepperoni, fruits de mer, fromage Edam', price: 55, sizes: createPizzaSizes(55), image: PIZZA_IMAGES.royal },
+                    { id: 27, category: 'pizza-blanche', categoryName: 'بيتزا صوص بيضاء', name: 'Vinisia + Fruits de Mer', description: '4 fromages, champignons, pepperoni, fruits de mer, fromage Edam', price: 55, sizes: createPizzaSizes(55), image: PIZZA_IMAGES.fruitsDeMer },
 
-                    // --- SANDWICHES (صور مخصصة لكل نوع ساندويتش) ---
+                    // --- SANDWICHES ---
                     { id: 28, category: 'sandwich', categoryName: 'ساندويتشات', name: 'Thon Spécial', description: 'Thon, laitue, tomate, cacher, dinde fumée, mayonnaise, fromage rouge et Maasdam', price: 17, image: SANDWICH_IMAGES.thon },
                     { id: 29, category: 'sandwich', categoryName: 'ساندويتشات', name: 'Dinde Spécial', description: 'Poulet, laitue, tomate, cacher, dinde fumée, mayonnaise, fromage rouge et Maasdam', price: 20, image: SANDWICH_IMAGES.dinde },
                     { id: 30, category: 'sandwich', categoryName: 'ساندويتشات', name: 'Viande Hachée', description: 'Viande hachée, laitue, tomate, cacher, dinde fumée, mayonnaise, fromage rouge et Maasdam', price: 23, image: SANDWICH_IMAGES.viande },
