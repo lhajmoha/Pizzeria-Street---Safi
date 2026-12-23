@@ -262,9 +262,8 @@
                         <div class="relative h-48 overflow-hidden bg-gray-100 dark:bg-gray-700">
                             <img :src="product.image"
                                  :alt="product.name"
-                                 :data-candidates="JSON.stringify(product.imageCandidates || [])"
                                  :data-fallback="product.fallbackImage || 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?q=80&w=600&auto=format&fit=crop'"
-                                 @error="handleImageError($event)"
+                                 onerror="this.onerror=null; this.src=this.dataset.fallback;"
                                  class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500">
                             <span class="absolute top-3 right-3 bg-sky-600/90 text-white backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold shadow-md" x-text="product.categoryName"></span>
                         </div>
@@ -299,9 +298,8 @@
                     <div class="relative h-48 bg-gray-100 dark:bg-gray-700">
                         <img :src="selectedProduct.image"
                              :alt="selectedProduct.name"
-                             :data-candidates="JSON.stringify(selectedProduct.imageCandidates || [])"
                              :data-fallback="selectedProduct.fallbackImage || 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=600&auto=format&fit=crop'"
-                             @error="handleImageError($event)"
+                             onerror="this.onerror=null; this.src=this.dataset.fallback;"
                              class="w-full h-full object-cover object-center">
                         <button @click="showCustomizeModal = false" class="absolute top-4 left-4 bg-black/50 hover:bg-black/70 text-white w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-colors">
                             <i class="fa-solid fa-xmark"></i>
@@ -571,32 +569,6 @@
             ];
         }
 
-        function buildImageCandidates(baseName, folder = '') {
-            const prefix = folder ? folder.replace(/\/+$/, '') + '/' : '';
-            const cleanSlug = baseName
-                .toLowerCase()
-                .replace(/\+/g, 'and')
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-|-$/g, '');
-            const compact = baseName.toLowerCase().replace(/[^a-z0-9]/g, '');
-            const exts = ['jpg', 'jpeg', 'png', 'webp'];
-
-            const variants = Array.from(new Set([
-                baseName,
-                baseName.toLowerCase(),
-                cleanSlug,
-                compact
-            ]));
-
-            const list = [];
-            for (const v of variants) {
-                for (const ext of exts) {
-                    list.push(`${prefix}${v}.${ext}`);
-                }
-            }
-            return list;
-        }
-
         const PIZZA_IMAGES = {
             cheese4: 'https://upload.wikimedia.org/wikipedia/commons/5/5b/%D0%98%D1%82%D0%B0%D0%BB%D0%B8%D1%8F_4_%D1%81%D1%8B%D1%80_%D0%BF%D0%B8%D1%86%D1%86%D0%B0%D1%81%D1%8B.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original',
             dindeFumee: 'https://res.cloudinary.com/hellochef/image/upload/c_fit/q_auto/dpr_auto/j4eygcbop7esga9nmhze?_a=E',
@@ -625,8 +597,7 @@
             street: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?q=80&w=600&auto=format&fit=crop'
         };
 
-        // غيّر هاد القيمة إلى كانت الصور فمجلد فرعي بحال 'drinks' أو 'images'
-        const DRINK_FOLDER = '';
+        const VER = '?v=2'; // غيّر الرقم كل ما بدّلت صورة فـ GitHub باش يمشي الكاش
 
         const DRINK_FALLBACKS = {
             mahalabia: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?q=80&w=600&auto=format&fit=crop',
@@ -642,30 +613,18 @@
             oulmes: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=600&auto=format&fit=crop'
         };
 
-        function createDrinkMedia(key, baseName, extraCandidates = []) {
-            const candidates = Array.from(new Set([
-                ...extraCandidates,
-                ...buildImageCandidates(baseName, DRINK_FOLDER)
-            ]));
-            return {
-                image: candidates[0],
-                imageCandidates: candidates,
-                fallbackImage: DRINK_FALLBACKS[key] || DRINK_FALLBACKS.soda
-            };
-        }
-
-        const DRINK_MEDIA = {
-            mahalabia: createDrinkMedia('mahalabia', 'Mahalabia'),
-            orange: createDrinkMedia('orange', 'Orange'),
-            avocat: createDrinkMedia('avocat', 'Avocat'),
-            panache: createDrinkMedia('panache', 'Panache'),
-            ananas: createDrinkMedia('ananas', 'Ananas'),
-            mangue: createDrinkMedia('mangue', 'Mangue'),
-            avocatSec: createDrinkMedia('avocatSec', 'Avocat Sec', ['avoca p.jpg']),
-            mangueAnanas: createDrinkMedia('mangueAnanas', 'Mangue + Ananas'),
-            eau: createDrinkMedia('eau', 'Eau'),
-            soda: createDrinkMedia('soda', 'Soda'),
-            oulmes: createDrinkMedia('oulmes', 'Oulmes Tropical')
+        const DRINK_IMAGES = {
+            mahalabia: `Mahalabia.jpg${VER}`,
+            orange: `Orange.jpg${VER}`,
+            avocat: `Avocat.jpg${VER}`,
+            panache: `Panaché.jpg${VER}`,
+            ananas: `Ananas.jpg${VER}`,
+            mangue: `Mangue.jpg${VER}`,
+            avocatSec: `Avocat Sec.jpg${VER}`,
+            mangueAnanas: `Mangue + Ananas.jpg${VER}`,
+            eau: `Eau.jpg${VER}`,
+            soda: `Soda.jpg${VER}`,
+            oulmes: `Oulmès Tropical.jpg${VER}`
         };
 
         function appData() {
@@ -732,38 +691,20 @@
                     { id: 32, category: 'sandwich', categoryName: 'ساندويتشات', name: 'Street', description: 'Poulet, viande hachée, saucisses, laitue, tomate, cacher, dinde fumée, mayonnaise, fromage rouge, Maasdam', price: 30, image: SANDWICH_IMAGES.street },
 
                     // --- JUS ---
-                    { id: 33, category: 'juice', categoryName: 'عصائر', name: 'Mahalabia', description: 'مهلبية تقليدية منعشة', price: 12, ...DRINK_MEDIA.mahalabia },
-                    { id: 34, category: 'juice', categoryName: 'عصائر', name: 'Orange', description: 'عصير برتقال طبيعي 100%', price: 15, ...DRINK_MEDIA.orange },
-                    { id: 35, category: 'juice', categoryName: 'عصائر', name: 'Avocat', description: 'عصير أفوكادو غني وطازج', price: 15, ...DRINK_MEDIA.avocat },
-                    { id: 36, category: 'juice', categoryName: 'عصائر', name: 'Panaché', description: 'مزيج عصائر الفواكه المتنوعة', price: 18, ...DRINK_MEDIA.panache },
-                    { id: 37, category: 'juice', categoryName: 'عصائر', name: 'Ananas', description: 'عصير أناناس منعش', price: 20, ...DRINK_MEDIA.ananas },
-                    { id: 38, category: 'juice', categoryName: 'عصائر', name: 'Mangue', description: 'عصير مانجو طبيعي', price: 20, ...DRINK_MEDIA.mangue },
-                    { id: 39, category: 'juice', categoryName: 'عصائر', name: 'Avocat Sec', description: 'أفوكادو بالمكسرات والفواكه الجافة', price: 20, ...DRINK_MEDIA.avocatSec },
-                    { id: 40, category: 'juice', categoryName: 'عصائر', name: 'Mangue + Ananas', description: 'مزيج المانجو والأناناس', price: 25, ...DRINK_MEDIA.mangueAnanas },
+                    { id: 33, category: 'juice', categoryName: 'عصائر', name: 'Mahalabia', description: 'مهلبية تقليدية منعشة', price: 12, image: DRINK_IMAGES.mahalabia, fallbackImage: DRINK_FALLBACKS.mahalabia },
+                    { id: 34, category: 'juice', categoryName: 'عصائر', name: 'Orange', description: 'عصير برتقال طبيعي 100%', price: 15, image: DRINK_IMAGES.orange, fallbackImage: DRINK_FALLBACKS.orange },
+                    { id: 35, category: 'juice', categoryName: 'عصائر', name: 'Avocat', description: 'عصير أفوكادو غني وطازج', price: 15, image: DRINK_IMAGES.avocat, fallbackImage: DRINK_FALLBACKS.avocat },
+                    { id: 36, category: 'juice', categoryName: 'عصائر', name: 'Panaché', description: 'مزيج عصائر الفواكه المتنوعة', price: 18, image: DRINK_IMAGES.panache, fallbackImage: DRINK_FALLBACKS.panache },
+                    { id: 37, category: 'juice', categoryName: 'عصائر', name: 'Ananas', description: 'عصير أناناس منعش', price: 20, image: DRINK_IMAGES.ananas, fallbackImage: DRINK_FALLBACKS.ananas },
+                    { id: 38, category: 'juice', categoryName: 'عصائر', name: 'Mangue', description: 'عصير مانجو طبيعي', price: 20, image: DRINK_IMAGES.mangue, fallbackImage: DRINK_FALLBACKS.mangue },
+                    { id: 39, category: 'juice', categoryName: 'عصائر', name: 'Avocat Sec', description: 'أفوكادو بالمكسرات والفواكه الجافة', price: 20, image: DRINK_IMAGES.avocatSec, fallbackImage: DRINK_FALLBACKS.avocatSec },
+                    { id: 40, category: 'juice', categoryName: 'عصائر', name: 'Mangue + Ananas', description: 'مزيج المانجو والأناناس', price: 25, image: DRINK_IMAGES.mangueAnanas, fallbackImage: DRINK_FALLBACKS.mangueAnanas },
 
                     // --- BOISSONS ---
-                    { id: 41, category: 'drink', categoryName: 'مشروبات', name: 'Eau (ماء)', description: 'مياه معدنية طبيعية', price: 4, ...DRINK_MEDIA.eau },
-                    { id: 42, category: 'drink', categoryName: 'مشروبات', name: 'Soda (مونادا)', description: 'مشروب غازي بارد', price: 6, ...DRINK_MEDIA.soda },
-                    { id: 43, category: 'drink', categoryName: 'مشروبات', name: 'Oulmès Tropical', description: 'مياه غازية بنكهة استوائية', price: 10, ...DRINK_MEDIA.oulmes }
+                    { id: 41, category: 'drink', categoryName: 'مشروبات', name: 'Eau (ماء)', description: 'مياه معدنية طبيعية', price: 4, image: DRINK_IMAGES.eau, fallbackImage: DRINK_FALLBACKS.eau },
+                    { id: 42, category: 'drink', categoryName: 'مشروبات', name: 'Soda (مونادا)', description: 'مشروب غازي بارد', price: 6, image: DRINK_IMAGES.soda, fallbackImage: DRINK_FALLBACKS.soda },
+                    { id: 43, category: 'drink', categoryName: 'مشروبات', name: 'Oulmès Tropical', description: 'مياه غازية بنكهة استوائية', price: 10, image: DRINK_IMAGES.oulmes, fallbackImage: DRINK_FALLBACKS.oulmes }
                 ],
-
-                handleImageError(event) {
-                    const img = event.target;
-                    let idx = Number(img.dataset.retryIndex || 0);
-                    let candidates = [];
-                    try {
-                        candidates = JSON.parse(img.dataset.candidates || '[]');
-                    } catch (_) {}
-
-                    idx += 1;
-                    img.dataset.retryIndex = String(idx);
-
-                    if (idx < candidates.length) {
-                        img.src = candidates[idx];
-                    } else if (img.dataset.fallback && img.src !== img.dataset.fallback) {
-                        img.src = img.dataset.fallback;
-                    }
-                },
 
                 get pizzaProducts() {
                     const pizzas = this.products.filter(p => p.category === 'pizza-tomate' || p.category === 'pizza-blanche');
