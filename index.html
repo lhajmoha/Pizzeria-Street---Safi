@@ -597,7 +597,11 @@
             street: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?q=80&w=600&auto=format&fit=crop'
         };
 
-        const VER = '?v=2'; // غيّر الرقم كل ما بدّلت صورة فـ GitHub باش يمشي الكاش
+        const VER = '?v=3';
+
+        function localAsset(fileName) {
+            return `${encodeURI(fileName)}${VER}`;
+        }
 
         const DRINK_FALLBACKS = {
             mahalabia: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?q=80&w=600&auto=format&fit=crop',
@@ -614,17 +618,17 @@
         };
 
         const DRINK_IMAGES = {
-            mahalabia: `Mahalabia.jpg${VER}`,
-            orange: `Orange.jpg${VER}`,
-            avocat: `Avocat.jpg${VER}`,
-            panache: `Panaché.jpg${VER}`,
-            ananas: `Ananas.jpg${VER}`,
-            mangue: `Mangue.jpg${VER}`,
-            avocatSec: `Avocat Sec.jpg${VER}`,
-            mangueAnanas: `Mangue + Ananas.jpg${VER}`,
-            eau: `Eau.jpg${VER}`,
-            soda: `Soda.jpg${VER}`,
-            oulmes: `Oulmès Tropical.jpg${VER}`
+            mahalabia: localAsset('Mahalabia.jpg'),
+            orange: localAsset('Orange.jpg'),
+            avocat: localAsset('Avocat.jpg'),
+            panache: localAsset('Panaché.jpg'),
+            ananas: localAsset('Ananas.jpg'),
+            mangue: localAsset('Mangue.jpg'),
+            avocatSec: localAsset('Avocat Sec.jpg'),
+            mangueAnanas: localAsset('Mangue + Ananas.jpg'),
+            eau: localAsset('Eau.jpg'),
+            soda: localAsset('Soda.jpg'),
+            oulmes: localAsset('Oulmès Tropical.jpg')
         };
 
         function appData() {
@@ -871,3 +875,6 @@
     </script>
 </body>
 </html>
+```[cite: 6, 9]
+
+باش تختفي `404` نهائياً من الكونسول، بدّل غير الأسماء اللي داخل `localAsset(...)` في `DRINK_IMAGES` بالأسماء الحقيقية الموجودة فعلاً في المستودع على GitHub[cite: 6, 9].
